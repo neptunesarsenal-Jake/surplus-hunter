@@ -1,0 +1,15 @@
+{
+  "min_price": 200,
+  "max_price": 2600,
+  "deal_threshold": 8.0,
+  "rarity_threshold": 7.5,
+  "check_interval_minutes": 30,
+  "home_location": "Newport News",
+  "nearby_cities": ["Newport News","Hampton","Yorktown","Williamsburg","Norfolk","Virginia Beach","Chesapeake","Suffolk","Portsmouth"],
+  "queries": ["Mauser","Mosin","K98k","Finnish","Carcano","Enfield","Steyr","FEG"],
+  "sources": ["armslist","gunbroker","poulin","rock_island","proxibid","hibid","gunboards","cmp_forum","ar15_ee","akfiles","milsurp_forum","vaguntrader"],
+  "alert_email": "jakecullens2023@gmail.com",
+  "smtp_user": "neptunesarsenal@gmail.com",
+  "seen_file": "seen.json",
+  "results_file": "results.json"
+}
