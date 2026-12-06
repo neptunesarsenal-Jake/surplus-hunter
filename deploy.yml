@@ -1,0 +1,20 @@
+name: Deploy Surplus Hunter Playwright to DigitalOcean
+on:
+  push:
+    branches: [main]
+    paths: ['hunter.py','config.json','requirements.txt','deploy.sh']
+  workflow_dispatch:
+    inputs:
+      min_price: {description: 'Min', default: '200'}
+      max_price: {description: 'Max', default: '2600'}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: prices
+        run: |
+          echo "min=${{ inputs.min_price || '200' }}" >> $GITHUB_OUTPUT
+          echo "max=${{ inputs.max_price || '2600' }}" >> $GITHUB_OUTPUT
+      - run: python3 -m py_compile hunter.py
+      - uses: appleboy/ssh
